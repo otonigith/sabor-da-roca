@@ -1,0 +1,498 @@
+/* Estilos do site Sabor da Roça */
+
+/* ===== 1. PALETA DA MARCA ===== */
+:root {
+  --madeira-escura: #3B2210;
+  --madeira: #5A3418;
+  --madeira-clara: #7A4A26;
+  --papel: #F6ECD8;
+  --papel-claro: #FBF5E8;
+  --tinta: #3B2210;
+  --tinta-suave: #6B4A30;
+  --vermelho: #B8281D;
+  --vermelho-escuro: #8E1D14;
+  --verde: #5E7A2E;
+  --mostarda: #D9A12B;
+  --queijo: #F2C14E;
+  --ifood: #EA1D2C;
+  --food99: #FFD200;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--tinta);
+  background-color: var(--papel);
+  /* Textura de papel: manchas suaves feitas só com gradientes */
+  /* Granulado de papel (ruído gerado por um SVG embutido) + manchas suaves */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 20%, rgba(122,74,38,.08) 0, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(122,74,38,.09) 0, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(90,52,24,.12) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  padding-bottom: 76px;
+}
+a { color: inherit; }
+.container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+/* ===== 2. ELEMENTOS DA MARCA REUTILIZÁVEIS ===== */
+
+/* Toalha xadrez vermelha */
+.xadrez {
+  height: 18px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, rgba(184,40,29,.55) 50%, transparent 50%),
+    linear-gradient(rgba(184,40,29,.55) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+/* Textura de madeira: listras finas de marrom repetidas */
+.madeira {
+  background-color: var(--madeira);
+  background-image:
+    repeating-linear-gradient(180deg,
+      rgba(0,0,0,.10) 0 2px, transparent 2px 9px,
+      rgba(255,255,255,.035) 9px 11px, transparent 11px 22px),
+    linear-gradient(180deg, var(--madeira-clara), var(--madeira) 40%, var(--madeira-escura));
+}
+
+/* Faixa marrom com pontas recortadas (como "MARMITAS" no cardápio) */
+.faixa {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--papel-claro);
+  background: var(--madeira);
+  padding: 8px 34px;
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+}
+
+/* Nota escrita à mão */
+.nota {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.coracao { color: var(--vermelho); }
+
+/* Linha decorativa com coração no meio */
+.divisor {
+  display: flex; align-items: center; gap: 14px;
+  justify-content: center; color: var(--vermelho);
+  margin: 10px auto 0; max-width: 260px;
+}
+.divisor::before, .divisor::after {
+  content: ""; flex: 1; height: 2px;
+  background: var(--madeira-clara); opacity: .5;
+}
+
+/* ===== 3. MENU DO TOPO ===== */
+header { position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.nav { display: flex; justify-content: space-between; align-items: center; height: 62px; }
+.nav-logo { font-family: 'Lobster', cursive; font-size: 1.6rem; color: var(--papel-claro); text-decoration: none; }
+.nav-logo span { color: var(--queijo); }
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a {
+  font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .06em; font-size: .95rem; color: var(--papel); text-decoration: none;
+}
+.nav-links a:hover { color: var(--queijo); }
+
+/* ===== 4. DESTAQUE: A PLACA ===== */
+.hero { padding: 56px 0 64px; text-align: center; position: relative; overflow: hidden; }
+/* Raios de sol atrás da placa (o sol que aparece no logo da marca) */
+.hero::before {
+  content: ""; position: absolute; inset: -60% -20%;
+  background: repeating-conic-gradient(from 0deg at 50% 42%,
+    rgba(217,161,43,.16) 0 7deg, transparent 7deg 14deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0, transparent 48%);
+          mask-image: radial-gradient(circle at 50% 42%, #000 0, transparent 48%);
+  animation: girar 120s linear infinite;
+  pointer-events: none;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+.hero .container { position: relative; z-index: 1; }
+
+/* Marmitas sobre uma toalha xadrez desbotada */
+#marmitas {
+  background-color: transparent;
+  background-image:
+    linear-gradient(rgba(246,236,216,.80), rgba(246,236,216,.80)),
+    linear-gradient(90deg, rgba(184,40,29,.45) 50%, transparent 50%),
+    linear-gradient(rgba(184,40,29,.45) 50%, transparent 50%);
+  background-size: auto, 34px 34px, 34px 34px;
+  border-top: 3px solid var(--madeira);
+  border-bottom: 3px solid var(--madeira);
+  box-shadow: inset 0 12px 20px -12px rgba(0,0,0,.25), inset 0 -12px 20px -12px rgba(0,0,0,.25);
+}
+#marmitas .cabecalho-secao .nota {
+  display: inline-block; background: var(--papel-claro); padding: 2px 14px; margin-top: 12px;
+}
+.placa {
+  position: relative;
+  display: inline-block;
+  padding: 34px 56px 46px;
+  border-radius: 14px;
+  border: 4px solid var(--madeira-escura);
+  box-shadow: 0 14px 30px rgba(59,34,16,.35), inset 0 0 0 2px rgba(255,255,255,.08);
+}
+/* "pregos" da placa */
+.placa::before, .placa::after {
+  content: ""; position: absolute; top: 14px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c9a77c, #5a3418);
+}
+.placa::before { left: 14px; }
+.placa::after { right: 14px; }
+
+.letreiro { font-family: 'Lobster', cursive; line-height: .95; }
+.letreiro .sabor {
+  display: block;
+  font-size: clamp(3.6rem, 13vw, 6.4rem);
+  color: var(--papel-claro);
+  text-shadow: 3px 3px 0 var(--madeira-escura), 0 6px 14px rgba(0,0,0,.35);
+}
+.letreiro .da { font-size: clamp(1.8rem, 6vw, 2.8rem); color: var(--papel-claro); }
+.letreiro .roca {
+  font-size: clamp(3.4rem, 12vw, 6rem);
+  color: var(--vermelho);
+  -webkit-text-stroke: 2px var(--papel-claro);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--madeira-escura);
+}
+
+/* Faixa creme "Comida Mineira" sobre a placa */
+.faixa-creme {
+  position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%);
+  font-family: 'Lora', serif; font-style: italic; font-weight: 600;
+  font-size: clamp(1.05rem, 3.6vw, 1.4rem);
+  white-space: nowrap;
+  color: var(--madeira-escura);
+  background: linear-gradient(180deg, #FFF6E0, #EBD7AE);
+  padding: 6px 40px;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.25));
+}
+
+.hero .slogan { margin-top: 48px; font-size: 1.9rem; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px;
+  font-family: 'Oswald', sans-serif; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .05em; font-size: .9rem;
+  color: var(--tinta-suave);
+}
+.status .ponto { width: 9px; height: 9px; border-radius: 50%; }
+
+/* ===== 5. BOTÕES DE PEDIDO ===== */
+.botoes { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 200px; padding: 14px 26px;
+  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.05rem;
+  text-transform: uppercase; letter-spacing: .05em; text-decoration: none;
+  border-radius: 4px;
+  border: 2px solid var(--madeira-escura);
+  box-shadow: 4px 4px 0 var(--madeira-escura);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--madeira-escura); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--madeira-escura); }
+.btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.btn-ifood { background: var(--ifood); color: #fff; }
+.btn-99 { background: var(--food99); color: #1c1c1c; }
+.btn-whats { background: var(--verde); color: #fff; }
+
+/* ===== 6. SEÇÕES ===== */
+section { padding: 64px 0; scroll-margin-top: 70px; } /* não fica escondido atrás do menu fixo */
+.cabecalho-secao { text-align: center; margin-bottom: 36px; }
+.cabecalho-secao h2 {
+  font-family: 'Oswald', sans-serif; font-weight: 700;
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  text-transform: uppercase; letter-spacing: .03em; color: var(--madeira-escura);
+  line-height: 1;
+}
+.cabecalho-secao .nota { margin-top: 8px; font-size: 1.6rem; }
+
+/* ===== 7. CARDÁPIO ===== */
+.folha {
+  background: var(--papel-claro);
+  border: 1px solid #E2CFA8;
+  box-shadow: 0 10px 30px rgba(59,34,16,.15);
+  padding: 40px 36px;
+  position: relative;
+}
+.cardapio { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+.cardapio .coluna + .coluna { border-left: 2px solid rgba(122,74,38,.25); padding-left: 40px; }
+.bloco + .bloco { margin-top: 32px; }
+.bloco .faixa { font-size: 1.35rem; margin-bottom: 18px; }
+
+.prato { position: relative; padding-left: 22px; margin-bottom: 16px; }
+.prato::before { content: "♥"; position: absolute; left: 0; top: 1px; color: var(--vermelho); font-size: .9rem; }
+.prato h3 {
+  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: .02em; color: var(--madeira-escura);
+}
+.prato p { font-size: .95rem; color: var(--tinta-suave); }
+.item { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 1.05rem; }
+.item::before { content: "♥"; position: absolute; left: 0; top: 2px; color: var(--vermelho); font-size: .9rem; }
+
+.assinatura { margin-top: 36px; text-align: center; }
+.assinatura .marca { font-family: 'Lobster', cursive; font-size: 2.2rem; color: var(--madeira); }
+.assinatura .nota { font-size: 1.4rem; }
+.aviso-precos {
+  margin-top: 28px; text-align: center; font-style: italic;
+  font-size: .95rem; color: var(--tinta-suave);
+}
+
+/* ===== 7b. MARMITAS EM DESTAQUE ===== */
+#marmitas { padding: 72px 0; }
+#marmitas .cabecalho-secao h2 {
+  font-family: 'Lobster', cursive; text-transform: none; letter-spacing: 0;
+  font-size: clamp(3rem, 11vw, 4.8rem);
+  color: var(--vermelho);
+  -webkit-text-stroke: 3px var(--papel-claro);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--madeira-escura);
+}
+
+/* Tábuas de preço */
+.precos {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 4vw, 36px);
+  max-width: 760px; margin: 30px auto 48px;
+}
+.tabua {
+  position: relative; text-align: center;
+  padding: clamp(34px, 6vw, 46px) 10px clamp(18px, 3vw, 26px);
+  border: 4px solid var(--madeira-escura); border-radius: 14px;
+  box-shadow: 0 14px 26px rgba(59,34,16,.4), inset 0 0 0 2px rgba(255,255,255,.08);
+}
+.tabua:first-child { transform: rotate(-1.5deg); }
+.tabua:last-child { transform: rotate(1.5deg); }
+.tabua .tamanho {
+  position: absolute; top: -22px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--queijo); color: var(--madeira-escura);
+  font-family: 'Caveat', cursive; font-weight: 700;
+  font-size: clamp(1.4rem, 5vw, 2.1rem); line-height: 1.3;
+  padding: 0 24px; white-space: nowrap;
+  border: 2px solid var(--madeira-escura);
+  box-shadow: 3px 3px 0 var(--madeira-escura);
+}
+.preco {
+  font-family: 'Oswald', sans-serif; font-weight: 700; color: #fff;
+  line-height: 1; white-space: nowrap;
+  text-shadow: 3px 3px 0 var(--madeira-escura), 0 0 18px rgba(0,0,0,.25);
+}
+.preco .moeda { font-size: clamp(1.1rem, 4.5vw, 2.2rem); vertical-align: top; position: relative; top: .35em; margin-right: 4px; }
+.preco .reais { font-size: clamp(3.4rem, 15vw, 6.8rem); }
+.preco .centavos { font-size: clamp(1.3rem, 5.5vw, 2.6rem); vertical-align: top; position: relative; top: .3em; }
+.tabua .traco {
+  display: block; width: 66%; height: 6px; margin: 12px auto 0;
+  background: var(--vermelho); border-radius: 50%;
+}
+
+/* Grade de pratos: o navegador decide quantas colunas cabem
+   (auto-fill + minmax). 2 no computador/tablet, 1 no celular. */
+.grade-marmitas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 14px;
+}
+.marmita {
+  background: var(--papel-claro);
+  border: 1px solid #E2CFA8; border-left: 5px solid var(--vermelho);
+  padding: 14px 18px;
+  box-shadow: 0 4px 10px rgba(59,34,16,.12);
+  transition: transform .15s, box-shadow .15s;
+}
+.marmita:hover { transform: translateY(-3px); box-shadow: 0 10px 18px rgba(59,34,16,.2); }
+.marmita h3 {
+  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.12rem;
+  text-transform: uppercase; letter-spacing: .02em; color: var(--madeira-escura);
+}
+.marmita h3::before { content: "♥ "; color: var(--vermelho); font-size: .85em; }
+.marmita p { font-size: .95rem; color: var(--tinta-suave); }
+
+.pedir-marmita { margin-top: 44px; text-align: center; }
+.pedir-marmita .nota {
+  display: inline-block; font-size: 1.8rem;
+  background: var(--papel-claro); padding: 2px 16px;
+}
+.pedir-marmita .botoes { margin-top: 18px; }
+
+/* Chamada de preço no topo */
+.chamada-preco {
+  display: inline-block; margin-top: 18px;
+  font-family: 'Oswald', sans-serif; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .05em; font-size: 1.1rem; text-decoration: none;
+  color: #fff; background: var(--vermelho);
+  padding: 9px 40px;
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+  transition: background .15s;
+}
+.chamada-preco strong { color: var(--queijo); font-size: 1.25em; }
+.chamada-preco:hover { background: var(--vermelho-escuro); }
+
+/* Caldos, bebidas e doces */
+.complementos { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; align-items: start; }
+.complementos .folha { padding: 28px 24px; }
+.complementos .faixa { font-size: 1.25rem; margin-bottom: 16px; }
+.complementos .faixa small { font-weight: 500; font-size: .8em; opacity: .85; }
+
+/* ===== 8. INFORMAÇÕES DA LOJA ===== */
+.infos { display: grid; gap: 22px; max-width: 760px; margin: 0 auto; }
+.info { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 18px; }
+.selo {
+  width: 70px; height: 70px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 3px solid var(--papel-claro);
+  box-shadow: 0 0 0 2px var(--madeira-escura), 0 4px 8px rgba(0,0,0,.2);
+}
+.selo svg { width: 32px; height: 32px; stroke: var(--papel-claro); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.selo.vermelho { background: var(--vermelho); }
+.selo.verde { background: var(--verde); }
+.selo.mostarda { background: var(--mostarda); }
+.selo.marrom { background: var(--madeira); }
+.selo.vinho { background: var(--vermelho-escuro); }
+
+.info .faixa { font-size: 1.05rem; padding: 5px 28px; margin-bottom: 6px; }
+.info .texto { font-size: 1.1rem; font-weight: 600; color: var(--madeira-escura); }
+.info .texto a { text-decoration: none; border-bottom: 2px solid var(--queijo); }
+.info .texto small { display: block; font-weight: 400; font-size: .95rem; color: var(--tinta-suave); }
+.info .nota { max-width: 150px; text-align: right; transform: rotate(-4deg); }
+
+/* ===== 9. RODAPÉ ===== */
+footer { color: var(--papel); text-align: center; padding: 36px 0 30px; }
+footer .marca { font-family: 'Lobster', cursive; font-size: 2rem; color: var(--papel-claro); }
+footer .marca span { color: var(--queijo); }
+footer p { font-size: .95rem; opacity: .9; margin-top: 6px; }
+footer a { color: var(--queijo); font-weight: 600; text-decoration: none; }
+
+/* ===== 10. BARRA FIXA (CELULAR) ===== */
+.barra-pedido {
+  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  gap: 8px; padding: 10px 12px;
+}
+.barra-pedido .btn {
+  flex: 1; min-width: 0; padding: 11px 6px; font-size: .9rem;
+  box-shadow: 2px 2px 0 var(--madeira-escura);
+}
+
+/* ===== 10b. BOTÕES FLUTUANTES (WhatsApp e Instagram) ===== */
+.flutuantes {
+  position: fixed; right: 18px; bottom: 22px; z-index: 50;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+}
+.fab {
+  position: relative;
+  display: flex; align-items: center; justify-content: flex-end;
+  height: 58px; min-width: 58px; padding: 0 17px;
+  border-radius: 29px;
+  border: 3px solid var(--papel-claro);
+  box-shadow: 0 0 0 2px var(--madeira-escura), 0 6px 14px rgba(0,0,0,.3);
+  color: #fff; text-decoration: none;
+  transition: transform .2s;
+}
+.fab svg { width: 26px; height: 26px; flex-shrink: 0; }
+/* O texto fica escondido (largura 0) e "abre" quando passa o mouse */
+.fab span {
+  font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: .04em;
+  text-transform: uppercase; font-size: .95rem; white-space: nowrap;
+  max-width: 0; overflow: hidden; opacity: 0;
+  transition: max-width .35s ease, opacity .25s, margin .35s;
+}
+.fab:hover span, .fab:focus-visible span { max-width: 180px; opacity: 1; margin-right: 10px; }
+.fab:hover { transform: scale(1.05); }
+.fab-whats { background: #25D366; }
+.fab-insta { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+/* Anel pulsante no WhatsApp para chamar atenção */
+.fab-whats::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 29px;
+  border: 3px solid #25D366; animation: pulsar 2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pulsar {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* Balão "escrito à mão" que aparece alguns segundos depois */
+.balao {
+  position: relative;
+  background: var(--papel-claro);
+  border: 2px solid var(--madeira-escura);
+  box-shadow: 3px 3px 0 var(--madeira-escura);
+  padding: 8px 34px 8px 14px; max-width: 230px;
+  font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.1;
+  color: var(--madeira-escura);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity .3s, transform .3s;
+}
+.balao.visivel { opacity: 1; transform: none; pointer-events: auto; }
+.balao button {
+  position: absolute; top: 4px; right: 6px;
+  background: none; border: none; cursor: pointer;
+  font-size: 1.1rem; color: var(--tinta-suave); line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-whats::after, .hero::before { animation: none; }
+}
+
+/* ===== 11. RESPONSIVO ===== */
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .placa { padding: 30px 26px 44px; }
+  .complementos { grid-template-columns: 1fr; }
+  .precos { margin-top: 36px; }
+  .tabua { border-width: 3px; }
+  .pedir-marmita .nota { font-size: 1.5rem; }
+  .chamada-preco { font-size: .95rem; padding: 9px 30px; }
+  .folha { padding: 32px 20px; }
+  .info { grid-template-columns: 58px 1fr; }
+  .selo { width: 58px; height: 58px; }
+  .selo svg { width: 26px; height: 26px; }
+  .info .nota { display: none; }
+  .barra-pedido { display: flex; }
+  .flutuantes { right: 14px; bottom: 82px; } /* sobe para não cobrir a barra */
+  .fab { height: 52px; min-width: 52px; padding: 0 14px; }
+  .fab svg { width: 23px; height: 23px; }
+  .botoes .btn { width: 100%; }
+}
+
+/* ===== 12. ESTADOS E EXTRAS (página montada via JSON) ===== */
+
+/* Garante que [hidden] sempre esconda, mesmo em elementos com display definido */
+[hidden] { display: none !important; }
+
+/* Mensagem de erro caso os dados não carreguem */
+.aviso-erro {
+  grid-column: 1 / -1;
+  max-width: 620px; margin: 16px auto; padding: 16px 20px;
+  background: var(--papel-claro); border: 2px solid var(--vermelho);
+  color: var(--vermelho-escuro); text-align: center; font-weight: 600;
+}
+
+/* Horários diferentes por dia */
+.lista-horarios { list-style: none; font-size: 1rem; }
+.lista-horarios li {
+  display: flex; justify-content: space-between; gap: 16px;
+  border-bottom: 1px dashed rgba(122,74,38,.3); padding: 2px 0;
+}
+
+/* Celulares bem estreitos (ex.: 320px): etiquetas de tamanho mais compactas */
+@media (max-width: 380px) {
+  .tabua .tamanho { padding: 0 12px; font-size: 1.3rem; }
+  .precos { gap: 12px; }
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor da Roça | Comida Mineira em Blumenau</title>
+  <meta name="description" content="Sabor da Roça – comida mineira feita com carinho no Água Verde, Blumenau/SC. Marmitas de feijoada, tropeiro, costelinha e mais. Peça pelo iFood ou retire na loja.">
+  <meta name="theme-color" content="#5A3418">
+
+  <!-- Prévia do link ao ser compartilhado (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Sabor da Roça – Comida Mineira">
+  <meta property="og:description" content="Marmitas mineiras com gostinho de comida feita em casa. Água Verde, Blumenau/SC.">
+  <!-- Quando tiver o logo em img/, descomente a linha abaixo usando o endereço completo do site:
+  <meta property="og:image" content="https://SEU-USUARIO.github.io/sabor-da-roca/img/logo.png"> -->
+
+  <!-- Ícone da aba: um "S" desenhado em SVG, sem precisar de arquivo -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235A3418'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='bold' fill='%23F2C14E' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+
+  <!-- Fontes:
+       Lobster  -> letreiro "Sabor da Roça" (script encorpado, como na marca)
+       Oswald   -> títulos em caixa alta condensada (faixas e nomes dos pratos)
+       Lora     -> textos e descrições (serifada, clima de cardápio impresso)
+       Caveat   -> notas "escritas à mão", como nas artes do Instagram -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lobster&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- "defer": baixa o script em paralelo e só executa depois que o HTML terminou de carregar -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!--
+    COMO ESTA PÁGINA FUNCIONA
+    - Textos fixos (slogan, títulos) ficam aqui no HTML.
+    - Tudo que muda (preços, pratos, horários, contatos, links) vem de dados/loja.json.
+    - Atributos data-* marcam onde o JavaScript deve colocar cada informação:
+        data-link="ifood"          -> href recebe o link do iFood (botão some se o link estiver vazio)
+        data-whats="mensagem"      -> href vira link do WhatsApp com essa mensagem pronta
+        data-campo="nome-do-campo" -> o texto do elemento é preenchido
+  -->
+
+  <noscript>
+    <p class="aviso-erro">Ative o JavaScript para ver o cardápio. Ou peça direto pelo iFood ou pelo WhatsApp (47) 99936-6896.</p>
+  </noscript>
+
+  <!-- ========== TOPO ========== -->
+  <header>
+    <div class="madeira">
+      <div class="container nav">
+        <a href="#" class="nav-logo">Sabor da <span>Roça</span></a>
+        <ul class="nav-links">
+          <li><a href="#marmitas">Marmitas</a></li>
+          <li><a href="#cardapio">Caldos e Bebidas</a></li>
+          <li><a href="#loja">A Loja</a></li>
+          <li><a href="#pedir">Peça Já</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="xadrez"></div>
+  </header>
+
+  <main>
+    <!-- ========== DESTAQUE ========== -->
+    <section class="hero" id="pedir">
+      <div class="container">
+        <div class="placa madeira">
+          <h1 class="letreiro">
+            <span class="sabor">Sabor</span>
+            <span class="da">da</span> <span class="roca">Roça</span>
+          </h1>
+          <div class="faixa-creme">Comida Mineira</div>
+        </div>
+
+        <p class="nota slogan">Comida boa, feita com carinho <span class="coracao">♥</span></p>
+        <div class="status" id="status"></div>
+        <br>
+        <a href="#marmitas" class="chamada-preco">Marmitas a partir de <strong data-campo="preco-minimo">…</strong></a>
+
+        <div class="botoes">
+          <a class="btn btn-ifood" data-link="ifood" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7H9"/><path d="M15 10h3l2 4"/></svg>
+            Peça pelo iFood
+          </a>
+          <a class="btn btn-99" data-link="99food" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7H9"/><path d="M15 10h3l2 4"/></svg>
+            Peça pelo 99Food
+          </a>
+          <a class="btn btn-whats" data-whats="Olá! Gostaria de fazer um pedido para retirada." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+            Retirada no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARMITAS (DESTAQUE PRINCIPAL) ========== -->
+    <section id="marmitas">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <h2>Nossas Marmitas</h2>
+          <p class="nota">Comida mineira com gostinho de comida feita em casa! <span class="coracao">♥</span></p>
+        </div>
+
+        <!-- Preenchido pelo JS: tábuas de preço -->
+        <div class="precos" id="precos"></div>
+
+        <!-- Preenchido pelo JS: cartões dos pratos -->
+        <div class="grade-marmitas" id="pratos"></div>
+
+        <div class="pedir-marmita">
+          <p class="nota">Bateu a fome? Peça já a sua marmita! <span class="coracao">♥</span></p>
+          <div class="botoes">
+            <a class="btn btn-ifood" data-link="ifood" target="_blank" rel="noopener">Peça pelo iFood</a>
+            <a class="btn btn-99" data-link="99food" target="_blank" rel="noopener">Peça pelo 99Food</a>
+            <a class="btn btn-whats" data-whats="Olá! Quero uma marmita para retirada." target="_blank" rel="noopener">Retirada no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CALDOS, BEBIDAS E DOCES ========== -->
+    <section id="cardapio">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <h2>E tem mais</h2>
+          <div class="divisor">♥</div>
+        </div>
+
+        <!-- Preenchido pelo JS -->
+        <div class="complementos" id="complementos"></div>
+
+        <p class="aviso-precos">Valores de caldos, bebidas e doces no iFood ou pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- ========== INFORMAÇÕES DA LOJA ========== -->
+    <section id="loja">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <h2>Informações da Loja</h2>
+          <div class="divisor">♥</div>
+        </div>
+
+        <div class="infos">
+          <div class="info">
+            <div class="selo vermelho">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7H9"/><path d="M15 10h3l2 4"/></svg>
+            </div>
+            <div>
+              <span class="faixa">Trabalhamos com</span>
+              <div class="texto" data-campo="plataformas">…</div>
+            </div>
+            <p class="nota">Peça pelo app de sua preferência</p>
+          </div>
+
+          <div class="info">
+            <div class="selo verde">
+              <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </div>
+            <div>
+              <span class="faixa">Retirada na loja</span>
+              <div class="texto">
+                <a data-link="maps" target="_blank" rel="noopener" data-campo="rua">…</a>
+                <small data-campo="bairro-cidade"></small>
+              </div>
+            </div>
+            <p class="nota">Só chamar no nosso WhatsApp! <span class="coracao">♥</span></p>
+          </div>
+
+          <div class="info">
+            <div class="selo marrom">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+            </div>
+            <div>
+              <span class="faixa">WhatsApp da loja</span>
+              <div class="texto"><a data-whats="" target="_blank" rel="noopener" data-campo="whatsapp">…</a></div>
+            </div>
+            <p class="nota"></p>
+          </div>
+
+          <div class="info">
+            <div class="selo mostarda">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+            </div>
+            <div>
+              <span class="faixa">Pagamento na loja</span>
+              <div class="texto"><span data-campo="pagamento">…</span> <small>Aceitamos apenas essas formas na retirada.</small></div>
+            </div>
+            <p class="nota">Mais praticidade para você! <span class="coracao">♥</span></p>
+          </div>
+
+          <div class="info">
+            <div class="selo vinho">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <span class="faixa">Horário de funcionamento</span>
+              <div class="texto" id="horarios">…</div>
+            </div>
+            <p class="nota"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <div class="xadrez"></div>
+  <footer class="madeira">
+    <div class="container">
+      <div class="marca">Sabor da <span>Roça</span></div>
+      <p>Siga no Instagram: <a data-link="instagram" target="_blank" rel="noopener" data-campo="instagram">…</a></p>
+      <p>© <span id="ano"></span> Sabor da Roça – Comida Mineira</p>
+    </div>
+  </footer>
+
+  <!-- ========== BARRA FIXA NO CELULAR ========== -->
+  <div class="barra-pedido madeira">
+    <a class="btn btn-ifood" data-link="ifood" target="_blank" rel="noopener">iFood</a>
+    <a class="btn btn-99" data-link="99food" target="_blank" rel="noopener">99Food</a>
+  </div>
+
+  <!-- ========== BOTÕES FLUTUANTES ========== -->
+  <div class="flutuantes">
+    <div class="balao" id="balao" role="status">
+      Bateu a fome? Chama a gente no Zap! <span class="coracao">♥</span>
+      <button type="button" id="fecharBalao" aria-label="Fechar">×</button>
+    </div>
+
+    <a class="fab fab-insta" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram do Sabor da Roça">
+      <span>Siga no Insta</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg>
+    </a>
+
+    <a class="fab fab-whats" data-whats="Olá! Vim pelo site e gostaria de fazer um pedido." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <span>Fale com a gente</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/><path d="M9 8.5c.3 2.8 3.7 6.2 6.5 6.5l1-1.4-1.8-1-1 .7c-1-.5-2.1-1.6-2.5-2.5l.7-1-1-1.8z" fill="#fff" stroke="none"/></svg>
+    </a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "nome": "Sabor da Roça",
+
+  "contato": {
+    "whatsapp": "5547999366896",
+    "instagram": "comidamineira.sabordaroca"
+  },
+
+  "links": {
+    "ifood": "https://www.ifood.com.br/delivery/blumenau-sc/sabor-da-roca---comida-mineira-agua-verde/36fb9341-149e-45bc-9664-5515d7c7d2ea",
+    "99food": "https://oia.99app.com/dlp9/9nDK4H"
+  },
+
+  "endereco": {
+    "rua": "Rua Julio Kloth, 100",
+    "bairro": "Água Verde",
+    "cidade": "Blumenau",
+    "uf": "SC"
+  },
+
+  "pagamentoNaLoja": ["Pix", "dinheiro"],
+
+  "fusoHorario": "America/Sao_Paulo",
+  "horarios": {
+    "domingo": { "abre": "11:00", "fecha": "18:00" },
+    "segunda": { "abre": "11:00", "fecha": "23:00" },
+    "terca":   { "abre": "11:00", "fecha": "23:00" },
+    "quarta":  { "abre": "11:00", "fecha": "23:00" },
+    "quinta":  { "abre": "11:00", "fecha": "23:00" },
+    "sexta":   { "abre": "13:00", "fecha": "03:00" },
+    "sabado":  { "abre": "11:00", "fecha": "03:00" }
+  },
+
+  "marmitas": {
+    "precos": [
+      { "tamanho": "P", "valor": 26.00 },
+      { "tamanho": "G", "valor": 29.99 }
+    ],
+    "pratos": [
+      { "nome": "Feijoada Completa", "descricao": "Arroz branco, couve, farofa e vinagrete.", "disponivel": true },
+      { "nome": "Feijão Tropeiro", "descricao": "Ovo, picadinho, arroz branco e couve.", "disponivel": true },
+      { "nome": "Galinha com Quiabo", "descricao": "Acompanha angu.", "disponivel": true },
+      { "nome": "Costelinha Suína", "descricao": "Acompanha angu e couve.", "disponivel": true },
+      { "nome": "Galinha ao Molho Vermelho", "descricao": "Acompanha angu.", "disponivel": true },
+      { "nome": "Bife de Frango", "descricao": "Acompanha fritas ou macarrão.", "disponivel": true },
+      { "nome": "Bife de Boi", "descricao": "Acompanha fritas ou macarrão.", "disponivel": true },
+      { "nome": "Bisteca Suína", "descricao": "Acompanha fritas ou macarrão.", "disponivel": true },
+      { "nome": "Strogonoff de Carne", "descricao": "", "disponivel": true },
+      { "nome": "Strogonoff de Frango", "descricao": "", "disponivel": true }
+    ]
+  },
+
+  "complementos": [
+    {
+      "titulo": "Caldos",
+      "detalhe": "500 ml",
+      "itens": ["Caldo de Quirera (Canjiquinha)", "Caldo de Quenga", "Caldo de Feijão", "Caldo de Mandioca", "Canjica Doce"]
+    },
+    {
+      "titulo": "Bebidas",
+      "detalhe": "",
+      "itens": ["Refrigerante", "Água"]
+    },
+    {
+      "titulo": "Doces",
+      "detalhe": "",
+      "itens": ["Barras de Chocolate"]
+    }
+  ]
+}

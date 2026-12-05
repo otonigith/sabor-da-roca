@@ -1,0 +1,5 @@
+# Arquivos do sistema e do editor que não devem ir para o repositório
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
